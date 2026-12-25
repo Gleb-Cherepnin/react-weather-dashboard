@@ -73,3 +73,11 @@
 - **Decision & justification:** remove the item, because ___.
 - **Concepts explained:** immutable updates of a nested object, `??` for a missing key.
 - **TODO:** use the same rule in `setQuantity` and in the cart UI.
+
+## 2026-12-25 — Default theme
+
+- **Did:** chose the theme for the first visit.
+- **Options considered:** always light vs always dark vs following the system preference.
+- **Decision & justification:** dark, because I prefer a dark interface.
+- **Concepts explained:** Context, provider, memoized context value.
+- **TODO:** build the provider and connect the toggle.
