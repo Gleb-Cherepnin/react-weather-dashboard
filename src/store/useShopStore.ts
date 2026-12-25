@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { CartItems } from '../types/cart';
 import type { Product } from '../types/product';
 import { getProducts } from '../api/products';
+import { loadCart, saveCart } from './cartStorage';
 
 export interface ShopState {
   products: Product[];
@@ -18,7 +19,7 @@ export const useShopStore = create<ShopState>()((set, get) => ({
   products: [],
   isLoading: false,
   error: null,
-  items: {},
+  items: loadCart(),
 
   fetchProducts: async () => {
     set({ isLoading: true, error: null });
@@ -59,3 +60,9 @@ export const useShopStore = create<ShopState>()((set, get) => ({
     }));
   },
 }));
+
+useShopStore.subscribe((state, previous) => {
+  if (state.items !== previous.items) {
+    saveCart(state.items);
+  }
+});

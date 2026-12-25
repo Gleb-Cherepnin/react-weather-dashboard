@@ -12,6 +12,14 @@ A pre-configured starter for **Task 3** of the RS School React course (AI era). 
   `CLAUDE.md`).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
+## Why the theme is in Context and the cart is in the store
+
+If the cart lived in Context, adding an item would re-render every component subscribed to that Context, because Context has no selective subscription.
+
+With the cart in a Zustand store, only the components that use the changed part of the state re-render. `CartSummary`, `CartPage` and `CartItem` read the cart through selectors, while `ProductCard` only takes the `addItem` action, so it is not re-rendered.
+
+The theme fits Context because it is a small piece of global state that many components need.
+
 ## How to use this repo
 
 1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
