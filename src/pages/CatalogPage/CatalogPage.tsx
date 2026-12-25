@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
 import { StatusMessage } from '../../components/StatusMessage/StatusMessage';
 import { useShopStore } from '../../store/useShopStore';
@@ -8,11 +7,6 @@ export function CatalogPage() {
   const products = useShopStore((state) => state.products);
   const isLoading = useShopStore((state) => state.isLoading);
   const error = useShopStore((state) => state.error);
-  const fetchProducts = useShopStore((state) => state.fetchProducts);
-
-  useEffect(() => {
-    void fetchProducts();
-  }, [fetchProducts]);
 
   if (isLoading) {
     return <StatusMessage title="Loading products" />;

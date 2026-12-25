@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useShallow } from 'zustand/react/shallow';
 import { CartItem } from '../../components/CartItem/CartItem';
 import { StatusMessage } from '../../components/StatusMessage/StatusMessage';
@@ -13,13 +14,13 @@ export function CartPage() {
   if (ids.length === 0) {
     return (
       <StatusMessage title="Your cart is empty" text="Add some products to your cart.">
-        <a href="/">Go to catalog</a>
+        <Link to="/">Go to catalog</Link>
       </StatusMessage>
     );
   }
 
   return (
-    <section id="cart">
+    <section>
       <h1 className={styles.title}>Your cart</h1>
       <div className={styles.columns}>
         <ul className={styles.list}>
@@ -42,9 +43,9 @@ export function CartPage() {
               <dd>${total.toFixed(2)}</dd>
             </div>
           </dl>
-          <a className={styles.back} href="/">
+          <Link className={styles.back} to="/">
             Continue shopping
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { Link, NavLink } from 'react-router';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import styles from './Header.module.css';
 
@@ -5,17 +6,20 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <a className={styles.logo} href="/">
+        <Link className={styles.logo} to="/">
           Mini-shop
-        </a>
+        </Link>
+
         <nav className={styles.nav} aria-label="Main">
-          <a className={styles.link} href="/" aria-current="page">
+          <NavLink className={styles.link} to="/">
             Catalog
-          </a>
-          <a className={styles.link} href="/cart">
+          </NavLink>
+
+          <NavLink className={styles.link} to="/cart">
             Cart
-          </a>
+          </NavLink>
         </nav>
+
         <ThemeToggle />
       </div>
     </header>
