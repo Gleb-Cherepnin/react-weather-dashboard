@@ -5,19 +5,19 @@ import { useShopStore } from './useShopStore';
 
 vi.mock('../api/products');
 
-describe('useShopStore', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    vi.clearAllMocks();
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
 
-    useShopStore.setState({
-      products: [],
-      isLoading: false,
-      error: null,
-      items: {},
-    });
+  useShopStore.setState({
+    products: [],
+    isLoading: false,
+    error: null,
+    items: {},
   });
+});
 
+describe('cart actions', () => {
   it('adds an item to the cart', () => {
     useShopStore.getState().addItem(1);
 
@@ -55,7 +55,9 @@ describe('useShopStore', () => {
 
     expect(useShopStore.getState().items).toEqual({});
   });
+});
 
+describe('fetchProducts', () => {
   it('stores products after successful loading', async () => {
     vi.mocked(getProducts).mockResolvedValue(testProducts);
 

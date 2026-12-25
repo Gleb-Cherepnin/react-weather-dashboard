@@ -15,6 +15,11 @@ function TestComponent() {
   );
 }
 
+function InvalidComponent() {
+  useTheme();
+  return null;
+}
+
 describe('ThemeProvider', () => {
   it('provides dark theme by default', () => {
     render(
@@ -53,11 +58,6 @@ describe('ThemeProvider', () => {
   });
 
   it('throws an error when useTheme is used outside ThemeProvider', () => {
-    function InvalidComponent() {
-      useTheme();
-      return null;
-    }
-
     expect(() => render(<InvalidComponent />)).toThrow(
       'useTheme must be used within ThemeProvider',
     );
