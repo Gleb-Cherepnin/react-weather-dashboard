@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
+
+:root {
+  color-scheme: light;
+
+  --color-bg: #e9efec;
+  --color-surface: #ffffff;
+  --color-text: #12302a;
+  --color-muted: #4d6660;
+  --color-border: #c5d2cd;
+  --color-bar: #12443a;
+  --color-on-bar: #f1f8f5;
+  --color-tag: #ffc42e;
+  --color-tag-hover: #ffd463;
+  --color-on-tag: #12302a;
+  --color-danger: #b3261e;
+  --color-focus: #0f7a63;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0c1f1b;
+  --color-surface: #15302a;
+  --color-text: #e6f1ed;
+  --color-muted: #a3bdb5;
+  --color-border: #2c4c44;
+  --color-bar: #081713;
+  --color-on-bar: #e6f1ed;
+  --color-danger: #ff9b90;
+  --color-focus: #ffc42e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  padding: 0;
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}

@@ -1,0 +1,43 @@
+.toggle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+.track {
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border: 2px solid currentcolor;
+  border-radius: 14px;
+}
+
+.thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: currentcolor;
+  border-radius: 50%;
+  transition: transform 160ms ease;
+}
+
+.toggle[aria-checked='true'] .thumb {
+  background: var(--color-tag);
+  transform: translateX(20px);
+}
+
+@media (max-width: 600px) {
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}

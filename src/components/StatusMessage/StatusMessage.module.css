@@ -1,0 +1,36 @@
+.message {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: 4px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 48ch;
+  color: var(--color-muted);
+}
+
+.message a,
+.message button {
+  padding: 10px 18px;
+  font-weight: 600;
+  color: var(--color-on-tag);
+  text-decoration: none;
+  background: var(--color-tag);
+  border: none;
+  border-radius: 4px;
+}
+
+.message a:hover,
+.message button:hover {
+  background: var(--color-tag-hover);
+}

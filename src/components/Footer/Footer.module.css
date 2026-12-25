@@ -1,0 +1,43 @@
+.footer {
+  color: var(--color-on-bar);
+  background: var(--color-bar);
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-tag);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  max-width: 1240px;
+  padding: 40px 24px;
+  margin: 0 auto;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  max-width: 36ch;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+}
+
+.links a {
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .inner {
+    padding: 32px 16px;
+  }
+}

@@ -1,0 +1,21 @@
+.title {
+  margin-bottom: 40px;
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.name {
+  white-space: nowrap;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 48px 24px;
+}
+
+.item {
+  display: flex;
+}
