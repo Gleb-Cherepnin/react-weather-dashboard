@@ -10,6 +10,16 @@ export function CartPage() {
   const ids = useShopStore(useShallow(selectCartIds));
   const itemCount = useShopStore(selectItemCount);
   const total = useShopStore(selectTotal);
+  const isLoading = useShopStore((state) => state.isLoading);
+  const error = useShopStore((state) => state.error);
+
+  if (isLoading) {
+    return <StatusMessage title="Loading products" />;
+  }
+
+  if (error) {
+    return <StatusMessage title="Could not load products" text={error} />;
+  }
 
   if (ids.length === 0) {
     return (
