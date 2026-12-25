@@ -1,29 +1,45 @@
+import { useShallow } from 'zustand/react/shallow';
 import { CartItem } from '../../components/CartItem/CartItem';
+import { StatusMessage } from '../../components/StatusMessage/StatusMessage';
+import { selectCartIds, selectItemCount, selectTotal } from '../../store/selectors';
+import { useShopStore } from '../../store/useShopStore';
 import styles from './CartPage.module.css';
 
 export function CartPage() {
+  const ids = useShopStore(useShallow(selectCartIds));
+  const itemCount = useShopStore(selectItemCount);
+  const total = useShopStore(selectTotal);
+
+  if (ids.length === 0) {
+    return (
+      <StatusMessage title="Your cart is empty" text="Add some products to your cart.">
+        <a href="/">Go to catalog</a>
+      </StatusMessage>
+    );
+  }
+
   return (
-    <section>
+    <section id="cart">
       <h1 className={styles.title}>Your cart</h1>
       <div className={styles.columns}>
         <ul className={styles.list}>
-          <li>
-            <CartItem />
-          </li>
-          <li>
-            <CartItem />
-          </li>
+          {ids.map((id) => (
+            <li key={id}>
+              <CartItem id={id} />
+            </li>
+          ))}
         </ul>
+
         <div className={styles.receipt}>
           <h2 className={styles.receiptTitle}>Order total</h2>
           <dl className={styles.rows}>
             <div className={styles.row}>
               <dt>Items</dt>
-              <dd>4</dd>
+              <dd>{itemCount}</dd>
             </div>
             <div className={styles.rowTotal}>
               <dt>Total</dt>
-              <dd>$439.80</dd>
+              <dd>${total.toFixed(2)}</dd>
             </div>
           </dl>
           <a className={styles.back} href="/">

@@ -5,7 +5,7 @@ export function CartSummary() {
     <aside className={styles.summary} aria-label="Cart summary">
       <p className={styles.count}>4 items</p>
       <p className={styles.total}>$439.80</p>
-      <a className={styles.link} href="/cart">
+      <a className={styles.link} href="#cart">
         Open cart
       </a>
     </aside>

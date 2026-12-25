@@ -65,3 +65,11 @@
 - **Decision & justification:** one store, because prices and quantities are kept together and the cart total is easier to calculate.
 - **Concepts explained:** `Record` type, Zustand store structure, immutable updates with `set`.
 - **TODO:** save only the cart to localStorage, not the products. The component structure and the types were drafted by AI and reviewed by me.
+
+## 2026-12-25 — Quantity reaching zero
+
+- **Did:** defined the behavior before writing the cart actions.
+- **Options considered:** remove the item at 0 vs disable the minus button at 1.
+- **Decision & justification:** remove the item, because ___.
+- **Concepts explained:** immutable updates of a nested object, `??` for a missing key.
+- **TODO:** use the same rule in `setQuantity` and in the cart UI.
