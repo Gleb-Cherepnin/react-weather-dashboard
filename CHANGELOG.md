@@ -57,3 +57,11 @@
 - **Decision & justification:** `page.route` stubs and simple locators, because tests should not depend on a third-party server, and a small project does not need page objects yet.
 - **Concepts explained:** network stubbing and test stability.
 - **TODO:** cover add to cart, change quantity, persistence across navigation and theme toggle.
+
+## 2026-12-25 — Store structure
+
+- **Did:** installed Zustand, added the `Product` and `CartItems` types.
+- **Options considered:** one store vs two separate stores (products and cart).
+- **Decision & justification:** one store, because prices and quantities are kept together and the cart total is easier to calculate.
+- **Concepts explained:** `Record` type, Zustand store structure, immutable updates with `set`.
+- **TODO:** save only the cart to localStorage, not the products. The component structure and the types were drafted by AI and reviewed by me.
