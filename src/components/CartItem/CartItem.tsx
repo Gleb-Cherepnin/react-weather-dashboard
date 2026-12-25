@@ -20,17 +20,13 @@ export function CartItem({ id }: CartItemProps) {
       <div className={styles.photo}>
         <img className={styles.image} src={product.image} alt={product.title} />
       </div>
-
       <div className={styles.info}>
         <h2 className={styles.title}>{product.title}</h2>
-
         <p className={styles.unitPrice}>${product.price.toFixed(2)} each</p>
-
         <button className={styles.remove} type="button" onClick={() => removeItem(id)}>
           Remove
         </button>
       </div>
-
       <div className={styles.quantity}>
         <button
           className={styles.step}
@@ -40,9 +36,7 @@ export function CartItem({ id }: CartItemProps) {
         >
           −
         </button>
-
         <span className={styles.value}>{quantity}</span>
-
         <button
           className={styles.step}
           type="button"
@@ -52,7 +46,6 @@ export function CartItem({ id }: CartItemProps) {
           +
         </button>
       </div>
-
       <p className={styles.total}>${(product.price * quantity).toFixed(2)}</p>
     </article>
   );
