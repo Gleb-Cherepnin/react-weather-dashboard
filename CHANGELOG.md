@@ -87,3 +87,11 @@
 - **Decision & justification:** I chose favorites because ____
 - **Concepts explained:** `staleTime` and `gcTime`, query keys, `response.ok` with `fetch`, immutable updates in Zustand.
 - **TODO:** Build search and pagination.
+
+## 2027-01-01 — Returning to search results
+
+- **Did:** Added the cached detail page and a link back to the same search page.
+- **Options considered:** `navigate(-1)` and passing the search string in the link state.
+- **Decision & justification:** I chose the link state because it preserves the search query and page number, works independently of browser history, and falls back to the main page when a repository is opened directly.
+- **Concepts explained:** Cache key for details, router location state, opening a page by a direct link.
+- **TODO:** Add loading and error components.

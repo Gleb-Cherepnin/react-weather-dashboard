@@ -90,3 +90,17 @@ button:disabled {
   justify-content: center;
   margin-top: 24px;
 }
+
+.repo-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+}
+
+.repo-details dt {
+  color: var(--muted);
+}
+
+.repo-details dd {
+  margin: 0;
+}
