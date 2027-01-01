@@ -20,6 +20,7 @@ export const queryClient = new QueryClient({
       staleTime: CACHE_TTL,
       gcTime: CACHE_TTL,
       retry: shouldRetry,
+      networkMode: 'always',
     },
   },
 });

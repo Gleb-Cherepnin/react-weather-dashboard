@@ -104,3 +104,17 @@ button:disabled {
 .repo-details dd {
   margin: 0;
 }
+
+.error-message {
+  padding: 16px;
+  margin: 16px 0;
+  background: var(--surface);
+  border: 1px solid #c8372d;
+  border-radius: 12px;
+}
+
+.loader {
+  display: block;
+  margin: 16px 0;
+  color: var(--muted);
+}
