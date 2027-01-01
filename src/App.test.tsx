@@ -1,11 +1,16 @@
-import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { screen } from '@testing-library/react';
+import { renderApp } from './test/renderWithProviders.tsx';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
+  it('renders the app heading', () => {
+    renderApp('/');
+
     expect(screen.getByRole('heading', { name: /github explorer/iu })).toBeInTheDocument();
+  });
+
+  it('shows the not found page for an unknown path', () => {
+    renderApp('/abc');
+
+    expect(screen.getByRole('heading', { name: /page not found/iu })).toBeInTheDocument();
   });
 });
