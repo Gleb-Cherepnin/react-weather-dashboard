@@ -79,3 +79,11 @@
 - **Decision & justification:** I will test search, opening a repository page, going back, and error handling. I chose simple selectors because they make the tests easier to read and maintain.
 - **Concepts explained:** Network stubbing with `page.route`.
 - **TODO:** Add pagination, cached details, manual refresh, and loading scenarios required by Feature 9.
+
+## 2027-01-01 — Query library and store setup
+
+- **Did:** Configured QueryClient with a cache TTL from `VITE_CACHE_TTL`, added the GitHub API functions, response types, query keys, retry logic, and the favorites store.
+- **Options considered:** Favorites and page size as client state in Zustand.
+- **Decision & justification:** I chose favorites because ____
+- **Concepts explained:** `staleTime` and `gcTime`, query keys, `response.ok` with `fetch`, immutable updates in Zustand.
+- **TODO:** Build search and pagination.
