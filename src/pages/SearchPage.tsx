@@ -46,17 +46,7 @@ export function SearchPage() {
 
       {query.trim() && data && data.items.length > 0 && (
         <>
-          {query.trim() && data && data.items.length > 0 && (
-            <>
-              <RefreshButton queryKey={queryKeys.search(query, page)} isRefreshing={isFetching} />
-
-              <RepoList repositories={data.items} />
-
-              {totalPages > 1 && (
-                <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
-              )}
-            </>
-          )}
+          <RefreshButton queryKey={queryKeys.search(query, page)} isRefreshing={isFetching} />
 
           <RepoList repositories={data.items} />
 

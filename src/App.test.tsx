@@ -1,17 +1,16 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
-import { App } from './App';
+import { screen } from '@testing-library/react';
+import { renderApp } from './test/renderWithProviders.tsx';
 
 describe('App', () => {
   it('renders the app heading', () => {
-    render(
-      <QueryClientProvider client={new QueryClient()}>
-        <MemoryRouter>
-          <App />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    );
+    renderApp('/');
+
     expect(screen.getByRole('heading', { name: /github explorer/iu })).toBeInTheDocument();
+  });
+
+  it('shows the not found page for an unknown path', () => {
+    renderApp('/abc');
+
+    expect(screen.getByRole('heading', { name: /page not found/iu })).toBeInTheDocument();
   });
 });
