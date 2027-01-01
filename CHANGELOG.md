@@ -95,3 +95,11 @@
 - **Decision & justification:** I chose the link state because it preserves the search query and page number, works independently of browser history, and falls back to the main page when a repository is opened directly.
 - **Concepts explained:** Cache key for details, router location state, opening a page by a direct link.
 - **TODO:** Add loading and error components.
+
+## 2027-01-01 — Cache TTL and refresh behavior
+
+- **Did:** Added the refresh button to the results list and the detail page, and checked the requests in the browser Network tab.
+- **Options considered:** A shorter and a longer TTL; `invalidateQueries` and `refetch` for the refresh button.
+- **Decision & justification:** I kept the 5-minute TTL because GitHub data does not change every second, so there is no need to constantly send new requests. The refresh button uses `invalidateQueries` with the key of the current query, because there is no point in refreshing the whole cache when the user only wants to update the current result.
+- **Concepts explained:** Cache reuse across navigation, stale data, invalidation by query key.
+- **TODO:** Write unit tests.
