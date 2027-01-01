@@ -3,6 +3,8 @@ import { ErrorMessage } from '../components/ErrorMessage.tsx';
 import { Loader } from '../components/Loader.tsx';
 import { RepoDetails } from '../components/RepoDetails.tsx';
 import { useRepo } from '../hooks/useRepo.ts';
+import { queryKeys } from '../api/queryKeys.ts';
+import { RefreshButton } from '../components/RefreshButton.tsx';
 
 export function RepoPage() {
   const { owner = '', repo = '' } = useParams();
@@ -24,7 +26,13 @@ export function RepoPage() {
         <ErrorMessage error={error} onRetry={() => refetch()} isRetrying={isFetching} />
       )}
 
-      {data && <RepoDetails repository={data} />}
+      {data && (
+        <>
+          <RefreshButton queryKey={queryKeys.repo(owner, repo)} isRefreshing={isFetching} />
+
+          <RepoDetails repository={data} />
+        </>
+      )}
 
       <Link to={`/${from}`}>Back to search</Link>
     </section>

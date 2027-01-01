@@ -6,6 +6,8 @@ import { Pagination } from '../components/Pagination.tsx';
 import { RepoList } from '../components/RepoList.tsx';
 import { SearchForm } from '../components/SearchForm.tsx';
 import { useSearchRepos } from '../hooks/useSearchRepos.ts';
+import { queryKeys } from '../api/queryKeys.ts';
+import { RefreshButton } from '../components/RefreshButton.tsx';
 
 const MAX_RESULTS = 1000;
 
@@ -44,6 +46,18 @@ export function SearchPage() {
 
       {query.trim() && data && data.items.length > 0 && (
         <>
+          {query.trim() && data && data.items.length > 0 && (
+            <>
+              <RefreshButton queryKey={queryKeys.search(query, page)} isRefreshing={isFetching} />
+
+              <RepoList repositories={data.items} />
+
+              {totalPages > 1 && (
+                <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
+              )}
+            </>
+          )}
+
           <RepoList repositories={data.items} />
 
           {totalPages > 1 && (
